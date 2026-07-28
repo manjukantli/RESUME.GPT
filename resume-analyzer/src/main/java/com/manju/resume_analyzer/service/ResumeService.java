@@ -1,8 +1,8 @@
 package com.manju.resume_analyzer.service;
 
-import com.manju.resume_analyzer.utils.PdfExtractor;
 import com.manju.resume_analyzer.entity.Resume;
 import com.manju.resume_analyzer.repository.ResumeRepository;
+import com.manju.resume_analyzer.utils.PdfExtractor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -29,7 +29,10 @@ public class ResumeService {
 
         file.transferTo(new File(filePath));
 
-        String extractedText = PdfExtractor.extractText(new File(filePath));
+        File uploadedFile = new File(filePath);
+
+        // Extract text from PDF
+        String extractedText = PdfExtractor.extractText(uploadedFile);
 
         System.out.println("========== Resume Text ==========");
         System.out.println(extractedText);
@@ -39,6 +42,7 @@ public class ResumeService {
         resume.setFileName(file.getOriginalFilename());
         resume.setFilePath(filePath);
         resume.setExtractedText(extractedText);
+
         resumeRepository.save(resume);
 
         return "Resume uploaded successfully!";

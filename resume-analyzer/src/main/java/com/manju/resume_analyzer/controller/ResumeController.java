@@ -17,14 +17,14 @@ public class ResumeController {
 
     @PostMapping("/upload")
     public ResponseEntity<String> uploadResume(@RequestParam("file") MultipartFile file) {
+
         try {
             String message = resumeService.uploadResume(file);
-            return
-                    ResponseEntity.ok(message);
+            return ResponseEntity.ok(message);
+
         } catch (IOException e) {
             e.printStackTrace();
-            return
-                    ResponseEntity.badRequest().body("Upload failed!");
+            return ResponseEntity.badRequest().body("Upload failed!");
         }
     }
 }
