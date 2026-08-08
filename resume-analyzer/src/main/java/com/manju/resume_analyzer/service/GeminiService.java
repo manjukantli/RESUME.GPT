@@ -1,5 +1,7 @@
 package com.manju.resume_analyzer.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -10,6 +12,9 @@ import java.util.Map;
 
 @Service
 public class GeminiService {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(GeminiService.class);
 
     private final RestClient restClient;
 
@@ -24,6 +29,8 @@ public class GeminiService {
     }
 
     public String analyzeResume(String resumeText, String jobDescription) {
+
+        logger.info("Starting Gemini resume analysis");
 
         String prompt = """
                 You are an expert technical recruiter.
@@ -87,8 +94,7 @@ public class GeminiService {
 
         try {
 
-            System.out.println("API URL = " + apiUrl);
-            System.out.println("API KEY = " + apiKey);
+            logger.info("Sending resume analysis request to Gemini");
 
             Map<String, Object> response = restClient.post()
                     .uri(apiUrl)
@@ -99,12 +105,14 @@ public class GeminiService {
                     .body(Map.class);
 
             if (response == null) {
+                logger.warn("Gemini returned a null response");
                 return "No response from Gemini.";
             }
 
             List<?> candidates = (List<?>) response.get("candidates");
 
             if (candidates == null || candidates.isEmpty()) {
+                logger.warn("Gemini returned no candidates");
                 return "No candidates returned by Gemini.";
             }
 
@@ -113,10 +121,16 @@ public class GeminiService {
             List<?> parts = (List<?>) content.get("parts");
             Map<?, ?> part = (Map<?, ?>) parts.get(0);
 
-            return part.get("text").toString();
+            String result = part.get("text").toString();
+
+            logger.info("Gemini resume analysis completed successfully");
+
+            return result;
 
         } catch (Exception e) {
-            e.printStackTrace();
+
+            logger.error("Gemini resume analysis failed", e);
+
             return "ERROR:\n" + e.getMessage();
         }
     }
