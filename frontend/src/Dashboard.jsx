@@ -1,4 +1,4 @@
-function Dashboard({ onLogout }) {
+function Dashboard({ onLogout, onAnalyze }) {
   return (
     <div>
       <h1>SkillMatch AI</h1>
@@ -7,7 +7,7 @@ function Dashboard({ onLogout }) {
 
       <p>Welcome to SkillMatch AI!</p>
 
-      <button>
+      <button onClick={onAnalyze}>
         Analyze Resume
       </button>
 

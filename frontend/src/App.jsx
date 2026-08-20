@@ -2,6 +2,7 @@ import { useState } from "react";
 import Register from "./Register";
 import Login from "./Login";
 import Dashboard from "./Dashboard";
+import AnalyzeResume from "./AnalyzeResume";
 
 function App() {
   const [page, setPage] = useState(
@@ -17,6 +18,10 @@ function App() {
     setPage("login");
   };
 
+  const handleAnalyze = () => {
+    setPage("analyze");
+  };
+
   return (
     <div>
       {page === "login" && (
@@ -28,7 +33,14 @@ function App() {
       )}
 
       {page === "dashboard" && (
-        <Dashboard onLogout={handleLogout} />
+        <Dashboard
+          onLogout={handleLogout}
+          onAnalyze={handleAnalyze}
+        />
+      )}
+
+      {page === "analyze" && (
+        <AnalyzeResume />
       )}
 
       {page === "login" && (
