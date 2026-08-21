@@ -9,17 +9,16 @@ function App() {
     localStorage.getItem("token") ? "dashboard" : "login"
   );
 
+  const [analysisResult, setAnalysisResult] = useState("");
+
   const handleLoginSuccess = () => {
     setPage("dashboard");
   };
 
   const handleLogout = () => {
     localStorage.removeItem("token");
+    setAnalysisResult("");
     setPage("login");
-  };
-
-  const handleAnalyze = () => {
-    setPage("analyze");
   };
 
   return (
@@ -35,12 +34,17 @@ function App() {
       {page === "dashboard" && (
         <Dashboard
           onLogout={handleLogout}
-          onAnalyze={handleAnalyze}
+          onAnalyze={() => setPage("analyze")}
+          analysisResult={analysisResult}
         />
       )}
 
       {page === "analyze" && (
-        <AnalyzeResume />
+        <AnalyzeResume
+          onAnalysisComplete={(result) => {
+            setAnalysisResult(result);
+          }}
+        />
       )}
 
       {page === "login" && (
@@ -52,6 +56,12 @@ function App() {
       {page === "register" && (
         <button onClick={() => setPage("login")}>
           Back to Login
+        </button>
+      )}
+
+      {page === "analyze" && (
+        <button onClick={() => setPage("dashboard")}>
+          Back to Dashboard
         </button>
       )}
     </div>

@@ -1,0 +1,11 @@
+# Uploaded resume files
+/uploads/
+
+# IntelliJ
+.idea/
+
+# Maven
+target/
+
+# Environment / secrets
+.env
