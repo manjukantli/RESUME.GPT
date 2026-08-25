@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
 import java.util.List;
 import java.util.Map;
@@ -24,11 +25,16 @@ public class GeminiService {
     @Value("${gemini.api.url}")
     private String apiUrl;
 
+    @Value("${gemini.api.fallback-url}")
+    private String fallbackApiUrl;
+
     public GeminiService(RestClient restClient) {
         this.restClient = restClient;
     }
 
     public String analyzeResume(String resumeText, String jobDescription) {
+
+        long startTime = System.currentTimeMillis();
 
         logger.info("Starting Gemini resume analysis");
 
@@ -92,46 +98,173 @@ public class GeminiService {
                 )
         );
 
-        try {
+        // First try the main model
+        String result = tryGemini(
+                apiUrl,
+                requestBody,
+                "Gemini 3.7 Flash"
+        );
 
-            logger.info("Sending resume analysis request to Gemini");
+        if (result != null) {
 
-            Map<String, Object> response = restClient.post()
-                    .uri(apiUrl)
-                    .header("X-goog-api-key", apiKey)
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .body(requestBody)
-                    .retrieve()
-                    .body(Map.class);
+            long endTime = System.currentTimeMillis();
 
-            if (response == null) {
-                logger.warn("Gemini returned a null response");
-                return "No response from Gemini.";
-            }
-
-            List<?> candidates = (List<?>) response.get("candidates");
-
-            if (candidates == null || candidates.isEmpty()) {
-                logger.warn("Gemini returned no candidates");
-                return "No candidates returned by Gemini.";
-            }
-
-            Map<?, ?> candidate = (Map<?, ?>) candidates.get(0);
-            Map<?, ?> content = (Map<?, ?>) candidate.get("content");
-            List<?> parts = (List<?>) content.get("parts");
-            Map<?, ?> part = (Map<?, ?>) parts.get(0);
-
-            String result = part.get("text").toString();
-
-            logger.info("Gemini resume analysis completed successfully");
+            logger.info(
+                    "Gemini analysis completed in {} seconds",
+                    (endTime - startTime) / 1000.0
+            );
 
             return result;
-
-        } catch (Exception e) {
-
-            logger.error("Gemini resume analysis failed", e);
-
-            return "ERROR:\n" + e.getMessage();
         }
+
+        // If the main model is temporarily unavailable,
+        // try the backup model.
+        logger.warn("Primary Gemini model failed. Trying fallback model.");
+
+        result = tryGemini(
+                fallbackApiUrl,
+                requestBody,
+                "Gemini 3.6 Flash"
+        );
+
+        if (result != null) {
+            return result;
+        }
+
+        // Both models failed
+        logger.error("Both Gemini models failed.");
+
+        throw new RuntimeException(
+                "Gemini AI is temporarily unavailable. Please try again."
+        );
+    }
+
+    private String tryGemini(
+            String url,
+            Map<String, Object> requestBody,
+            String modelName
+    ) {
+
+        int maxRetries = 3;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++) {
+
+            try {
+
+                logger.info(
+                        "Sending request to {}. Attempt {}/{}",
+                        modelName,
+                        attempt,
+                        maxRetries
+                );
+
+                Map<String, Object> response = restClient.post()
+                        .uri(url)
+                        .header("X-goog-api-key", apiKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body(requestBody)
+                        .retrieve()
+                        .body(Map.class);
+
+                if (response == null) {
+
+                    logger.warn(
+                            "{} returned a null response",
+                            modelName
+                    );
+
+                    return null;
+                }
+
+                List<?> candidates =
+                        (List<?>) response.get("candidates");
+
+                if (candidates == null || candidates.isEmpty()) {
+
+                    logger.warn(
+                            "{} returned no candidates",
+                            modelName
+                    );
+
+                    return null;
+                }
+
+                Map<?, ?> candidate =
+                        (Map<?, ?>) candidates.get(0);
+
+                Map<?, ?> content =
+                        (Map<?, ?>) candidate.get("content");
+
+                List<?> parts =
+                        (List<?>) content.get("parts");
+
+                Map<?, ?> part =
+                        (Map<?, ?>) parts.get(0);
+
+                Object text = part.get("text");
+
+                if (text == null) {
+
+                    logger.warn(
+                            "{} returned no text",
+                            modelName
+                    );
+
+                    return null;
+                }
+
+                logger.info(
+                        "{} resume analysis completed successfully",
+                        modelName
+                );
+
+                return text.toString();
+
+            } catch (RestClientException e) {
+
+                String message = e.getMessage();
+
+                logger.error(
+                        "{} request failed on attempt {}/{}: {}",
+                        modelName,
+                        attempt,
+                        maxRetries,
+                        message
+                );
+
+                /*
+                 * Retry because Gemini can temporarily return
+                 * 503 Service Unavailable or 429 Too Many Requests.
+                 */
+
+                if (attempt < maxRetries) {
+
+                    long waitTime =
+                            (long) Math.pow(2, attempt - 1) * 1000;
+
+                    logger.info(
+                            "Waiting {} ms before retrying...",
+                            waitTime
+                    );
+
+                    try {
+
+                        Thread.sleep(waitTime);
+
+                    } catch (InterruptedException interruptedException) {
+
+                        Thread.currentThread().interrupt();
+
+                        logger.error(
+                                "Retry interrupted"
+                        );
+
+                        return null;
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 }

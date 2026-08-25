@@ -1,0 +1,565 @@
+.analysis-page {
+  min-height: 100vh;
+  background: #f8f9fb;
+  color: #171717;
+}
+
+
+/* =========================
+   Navbar
+========================= */
+
+.analysis-navbar {
+  height: 72px;
+  padding: 0 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e7e7e4;
+}
+
+
+.analysis-logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+
+  cursor: pointer;
+}
+
+
+.analysis-logo span {
+  color: #5b4fe9;
+}
+
+
+.analysis-back-button {
+  border: none;
+  background: transparent;
+
+  color: #555;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.analysis-back-button:hover {
+  color: #171717;
+  transform: translateX(-2px);
+}
+
+
+/* =========================
+   Main
+========================= */
+
+.analysis-main {
+  display: flex;
+  justify-content: center;
+
+  padding: 72px 24px 100px;
+}
+
+
+.analysis-container {
+  width: 100%;
+  max-width: 760px;
+}
+
+
+/* =========================
+   Heading
+========================= */
+
+.analysis-heading {
+  text-align: center;
+}
+
+
+.analysis-step-label {
+  margin-bottom: 14px;
+
+  color: #5b4fe9;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+}
+
+
+.analysis-heading h1 {
+  margin: 0;
+
+  font-size: 48px;
+  line-height: 1.1;
+
+  letter-spacing: -1.8px;
+  font-weight: 700;
+}
+
+
+.analysis-heading p {
+  max-width: 600px;
+
+  margin: 20px auto 0;
+
+  color: #666;
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   Progress
+========================= */
+
+.analysis-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 48px 0;
+}
+
+
+.analysis-progress-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #999;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+.analysis-progress-step span {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #dcdcdc;
+  border-radius: 50%;
+
+  background: #fff;
+
+  font-size: 12px;
+}
+
+
+.analysis-progress-step.completed {
+  color: #16845b;
+}
+
+
+.analysis-progress-step.completed span {
+  border-color: #16845b;
+
+  background: #16845b;
+  color: #fff;
+}
+
+
+.analysis-progress-step.active {
+  color: #171717;
+}
+
+
+.analysis-progress-step.active span {
+  border-color: #5b4fe9;
+
+  background: #5b4fe9;
+  color: #fff;
+}
+
+
+.analysis-progress-line {
+  width: 90px;
+  height: 1px;
+
+  margin: 0 16px;
+
+  background: #dedede;
+}
+
+
+.analysis-progress-line.active {
+  background: #5b4fe9;
+}
+
+
+/* =========================
+   Resume Selected
+========================= */
+
+.resume-selected {
+  display: flex;
+  align-items: center;
+
+  padding: 18px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7e7e4;
+  border-radius: 10px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+
+.resume-selected-icon {
+  width: 42px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 15px;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 6px;
+
+  background: #fafafa;
+
+  color: #5b4fe9;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+
+.resume-selected-label {
+  color: #999;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.8px;
+}
+
+
+.resume-selected p {
+  margin: 4px 0 0;
+
+  color: #555;
+
+  font-size: 13px;
+}
+
+
+.resume-check {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+
+  border-radius: 50%;
+
+  background: #e9f7f1;
+
+  color: #16845b;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* =========================
+   Job Description
+========================= */
+
+.job-description-section {
+  margin-top: 28px;
+
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #e7e7e4;
+  border-radius: 12px;
+}
+
+
+.job-description-header h2 {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  letter-spacing: -0.3px;
+}
+
+
+.job-description-header p {
+  margin: 8px 0 20px;
+
+  color: #777;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* =========================
+   Textarea
+========================= */
+
+.textarea-wrapper {
+  position: relative;
+}
+
+
+.textarea-wrapper textarea {
+  width: 100%;
+  min-height: 280px;
+
+  box-sizing: border-box;
+
+  padding: 18px;
+
+  resize: vertical;
+
+  border: 1px solid #d9d9d5;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #171717;
+
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.textarea-wrapper textarea::placeholder {
+  color: #aaa;
+}
+
+
+.textarea-wrapper textarea:hover {
+  border-color: #bbb;
+}
+
+
+.textarea-wrapper textarea:focus {
+  border-color: #5b4fe9;
+
+  box-shadow: 0 0 0 3px rgba(91, 79, 233, 0.08);
+}
+
+
+.character-count {
+  margin-top: 8px;
+
+  text-align: right;
+
+  color: #999;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   Actions
+========================= */
+
+.analysis-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 24px;
+}
+
+
+.analysis-secondary-button {
+  padding: 12px 4px;
+
+  border: none;
+  background: transparent;
+
+  color: #555;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+
+.analysis-secondary-button:hover {
+  color: #171717;
+}
+
+
+.analysis-primary-button {
+  min-width: 170px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 13px 20px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #5b4fe9;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.analysis-primary-button:hover:not(:disabled) {
+  background: #4c41d3;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 8px 20px rgba(91, 79, 233, 0.18);
+}
+
+
+.analysis-primary-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+
+.analysis-primary-button:disabled {
+  background: #d7d7d7;
+  color: #999;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 700px) {
+
+  .analysis-navbar {
+    padding: 0 20px;
+  }
+
+
+  .analysis-main {
+    padding: 50px 18px 70px;
+  }
+
+
+  .analysis-heading h1 {
+    font-size: 36px;
+    letter-spacing: -1.2px;
+  }
+
+
+  .analysis-heading p {
+    font-size: 15px;
+  }
+
+
+  .analysis-progress {
+    margin: 36px 0;
+  }
+
+
+  .analysis-progress-line {
+    width: 45px;
+    margin: 0 10px;
+  }
+
+
+  .resume-selected {
+    padding: 15px;
+  }
+
+
+  .job-description-section {
+    padding: 20px;
+  }
+
+
+  .analysis-actions {
+    gap: 20px;
+  }
+
+
+  .analysis-primary-button {
+    min-width: 150px;
+  }
+}
+.analysis-spinner {
+  width: 15px;
+  height: 15px;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: analysis-spin 0.7s linear infinite;
+}
+
+@keyframes analysis-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+.analysis-message {
+  margin-top: 16px;
+
+  padding: 12px 16px;
+
+  border: 1px solid #f0d2d2;
+  border-radius: 7px;
+
+  background: #fff7f7;
+
+  color: #c94a4a;
+
+  font-size: 13px;
+  line-height: 1.5;
+}

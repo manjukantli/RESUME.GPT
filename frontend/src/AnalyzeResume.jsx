@@ -58,6 +58,7 @@ function AnalyzeResume({ onAnalysisComplete }) {
   const [message, setMessage] = useState("");
   const [analysisResult, setAnalysisResult] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showFullResponse, setShowFullResponse] = useState(false);
 
   const resumeSummary = cleanText(
     extractSection(
@@ -98,12 +99,22 @@ function AnalyzeResume({ onAnalysisComplete }) {
   );
 
   const matchPercentage =
-    matchPercentageText.match(/\d+/)?.[0] || "";
+    matchPercentageText.match(/\d+/)?.[0] || "0";
+
+  const score = Number(matchPercentage) || 0;
 
   const matchingSkillsList = convertToList(matchingSkills);
   const missingSkillsList = convertToList(missingSkills);
   const improvementSuggestionsList =
     convertToList(improvementSuggestions);
+
+  const getScoreMessage = () => {
+    if (score >= 90) return "Excellent Match";
+    if (score >= 75) return "Strong Match";
+    if (score >= 60) return "Good Match";
+    if (score >= 40) return "Moderate Match";
+    return "Needs Improvement";
+  };
 
   const handleFileChange = (event) => {
     const selectedFile = event.target.files[0];
@@ -139,6 +150,7 @@ function AnalyzeResume({ onAnalysisComplete }) {
     setLoading(true);
     setMessage("");
     setAnalysisResult("");
+    setShowFullResponse(false);
 
     try {
       // Step 1: Upload resume
@@ -162,7 +174,7 @@ function AnalyzeResume({ onAnalysisComplete }) {
 
       setMessage("Resume uploaded. Preparing analysis...");
 
-      // Step 2: Analyze resume against job description
+      // Step 2: Analyze resume
       const analysisResponse = await fetch(
         "http://localhost:8080/api/ai/analyze",
         {
@@ -189,6 +201,8 @@ function AnalyzeResume({ onAnalysisComplete }) {
         setMessage("Analysis failed: " + result);
       }
     } catch (error) {
+      console.error(error);
+
       setMessage(
         "Unable to connect to the backend. Please make sure the backend is running."
       );
@@ -200,30 +214,43 @@ function AnalyzeResume({ onAnalysisComplete }) {
   return (
     <div className="analyze-page">
 
-      {/* Header */}
+      {/* Background decoration */}
+      <div className="ambient ambient-one"></div>
+      <div className="ambient ambient-two"></div>
 
+      {/* Header */}
       <header className="analyze-header">
 
         <div className="analyze-brand">
           <div className="brand-icon">S</div>
-          <span>SKILL MATCH AI</span>
+
+          <div>
+            <span className="brand-name">
+              SKILL MATCH AI
+            </span>
+
+            <span className="brand-subtitle">
+              Resume Intelligence
+            </span>
+          </div>
         </div>
 
-        <div className="analyze-header-label">
-          RESUME INTELLIGENCE
+        <div className="header-status">
+          <span className="status-dot"></span>
+          AI ANALYSIS
         </div>
 
       </header>
 
-      {/* Main Content */}
-
       <main className="analyze-main">
 
+        {/* Hero */}
         <section className="analyze-intro">
 
-          <p className="eyebrow">
+          <div className="eyebrow">
+            <span className="eyebrow-dot"></span>
             AI-POWERED RESUME ANALYSIS
-          </p>
+          </div>
 
           <h1>
             Discover how well your
@@ -231,19 +258,17 @@ function AnalyzeResume({ onAnalysisComplete }) {
           </h1>
 
           <p>
-            Upload your resume and compare it against a
-            target job description to uncover your strengths,
-            skill gaps and opportunities for improvement.
+            Upload your resume and compare it against a target
+            job description to uncover your strengths, skill
+            gaps and opportunities for improvement.
           </p>
 
         </section>
 
-        {/* Input Area */}
-
+        {/* Input cards */}
         <section className="analysis-workspace">
 
-          {/* Resume */}
-
+          {/* Resume upload */}
           <div className="analysis-input-card">
 
             <div className="card-heading">
@@ -253,13 +278,8 @@ function AnalyzeResume({ onAnalysisComplete }) {
               </span>
 
               <div>
-                <h2>
-                  Upload your resume
-                </h2>
-
-                <p>
-                  PDF format only
-                </p>
+                <h2>Upload your resume</h2>
+                <p>PDF format only</p>
               </div>
 
             </div>
@@ -282,19 +302,15 @@ function AnalyzeResume({ onAnalysisComplete }) {
 
               {file ? (
                 <>
-                  <strong>
-                    {file.name}
-                  </strong>
+                  <strong>{file.name}</strong>
 
-                  <span>
-                    PDF selected successfully
+                  <span className="upload-success">
+                    ✓ PDF selected successfully
                   </span>
                 </>
               ) : (
                 <>
-                  <strong>
-                    Select your resume
-                  </strong>
+                  <strong>Select your resume</strong>
 
                   <span>
                     Click here to choose a PDF file
@@ -306,8 +322,7 @@ function AnalyzeResume({ onAnalysisComplete }) {
 
           </div>
 
-          {/* Job Description */}
-
+          {/* Job description */}
           <div className="analysis-input-card">
 
             <div className="card-heading">
@@ -317,13 +332,8 @@ function AnalyzeResume({ onAnalysisComplete }) {
               </span>
 
               <div>
-                <h2>
-                  Add job description
-                </h2>
-
-                <p>
-                  Paste the target role description
-                </p>
+                <h2>Add job description</h2>
+                <p>Paste the target role description</p>
               </div>
 
             </div>
@@ -345,18 +355,29 @@ function AnalyzeResume({ onAnalysisComplete }) {
 
         </section>
 
-        {/* Analyze Action */}
-
+        {/* Analyze button */}
         <section className="analyze-action">
 
           <button
-            className="analyze-button"
+            className={`analyze-button ${
+              loading ? "is-loading" : ""
+            }`}
             onClick={handleUpload}
             disabled={loading}
           >
-            {loading
-              ? "Analyzing your resume..."
-              : "Analyze Resume"}
+
+            {loading ? (
+              <>
+                <span className="button-spinner"></span>
+                Analyzing your resume...
+              </>
+            ) : (
+              <>
+                Analyze Resume
+                <span className="button-arrow">→</span>
+              </>
+            )}
+
           </button>
 
           {message && (
@@ -373,47 +394,81 @@ function AnalyzeResume({ onAnalysisComplete }) {
 
         </section>
 
-        {/* Report */}
-
+        {/* Analysis report */}
         {analysisResult && (
           <section className="analysis-report">
 
-            <div className="report-heading">
+            {/* Report header */}
+            <div className="report-top">
 
-              <div>
-                <p className="eyebrow">
+              <div className="report-title-area">
+
+                <div className="completion-badge">
+                  <span>✓</span>
                   ANALYSIS COMPLETE
-                </p>
+                </div>
 
                 <h2>
-                  Your SKILL MATCH AI Report
+                  Your SkillMatch
+                  <span> AI Report</span>
                 </h2>
+
+                <p>
+                  AI-powered insights based on your resume
+                  and target role.
+                </p>
+
               </div>
 
-              {matchPercentage && (
-                <div className="report-score">
-                  <span>
-                    {matchPercentage}%
-                  </span>
+              {/* Score */}
+              <div className="score-container">
 
-                  <small>
-                    MATCH
-                  </small>
+                <div
+                  className="score-ring"
+                  style={{
+                    "--score": `${score * 3.6}deg`,
+                  }}
+                >
+                  <div className="score-ring-inner">
+
+                    <strong>{score}%</strong>
+
+                    <span>MATCH SCORE</span>
+
+                  </div>
                 </div>
-              )}
+
+                <div className="score-message">
+                  {getScoreMessage()}
+                </div>
+
+              </div>
 
             </div>
 
             {/* Summary */}
-
             {resumeSummary && (
-              <div className="report-card">
+              <div className="report-card summary-card">
 
-                <h3>
-                  Resume Summary
-                </h3>
+                <div className="report-card-header">
 
-                <p>
+                  <div className="section-icon">
+                    ✦
+                  </div>
+
+                  <div>
+                    <span className="section-label">
+                      RESUME INSIGHT
+                    </span>
+
+                    <h3>
+                      Resume Summary
+                    </h3>
+                  </div>
+
+                </div>
+
+                <p className="summary-text">
                   {resumeSummary}
                 </p>
 
@@ -421,21 +476,39 @@ function AnalyzeResume({ onAnalysisComplete }) {
             )}
 
             {/* Skills */}
-
             <div className="report-grid">
 
+              {/* Matching */}
               {matchingSkillsList.length > 0 && (
-                <div className="report-card">
+                <div className="report-card skill-card matching-card">
 
-                  <h3>
-                    Matching Skills
-                  </h3>
+                  <div className="report-card-header">
+
+                    <div className="section-icon success-icon">
+                      ✓
+                    </div>
+
+                    <div>
+                      <span className="section-label">
+                        STRENGTHS
+                      </span>
+
+                      <h3>
+                        Matching Skills
+                      </h3>
+                    </div>
+
+                  </div>
 
                   <div className="skill-list">
 
                     {matchingSkillsList.map(
                       (skill, index) => (
-                        <span key={index}>
+                        <span
+                          className="skill-chip matching-chip"
+                          key={index}
+                        >
+                          <span>✓</span>
                           {skill}
                         </span>
                       )
@@ -446,18 +519,37 @@ function AnalyzeResume({ onAnalysisComplete }) {
                 </div>
               )}
 
+              {/* Missing */}
               {missingSkillsList.length > 0 && (
-                <div className="report-card">
+                <div className="report-card skill-card missing-card">
 
-                  <h3>
-                    Missing Skills
-                  </h3>
+                  <div className="report-card-header">
+
+                    <div className="section-icon warning-icon">
+                      !
+                    </div>
+
+                    <div>
+                      <span className="section-label">
+                        SKILL GAPS
+                      </span>
+
+                      <h3>
+                        Missing Skills
+                      </h3>
+                    </div>
+
+                  </div>
 
                   <div className="skill-list">
 
                     {missingSkillsList.map(
                       (skill, index) => (
-                        <span key={index}>
+                        <span
+                          className="skill-chip missing-chip"
+                          key={index}
+                        >
+                          <span>+</span>
                           {skill}
                         </span>
                       )
@@ -471,42 +563,115 @@ function AnalyzeResume({ onAnalysisComplete }) {
             </div>
 
             {/* Suggestions */}
-
             {improvementSuggestionsList.length > 0 && (
-              <div className="report-card">
+              <div className="report-card suggestions-card">
 
-                <h3>
-                  Improvement Suggestions
-                </h3>
+                <div className="report-card-header">
 
-                <ol className="suggestion-list">
+                  <div className="section-icon ai-icon">
+                    ✦
+                  </div>
+
+                  <div>
+                    <span className="section-label">
+                      AI RECOMMENDATIONS
+                    </span>
+
+                    <h3>
+                      Improve Your Resume
+                    </h3>
+                  </div>
+
+                </div>
+
+                <div className="suggestion-list">
 
                   {improvementSuggestionsList.map(
                     (suggestion, index) => (
-                      <li key={index}>
-                        {suggestion}
-                      </li>
+                      <div
+                        className="suggestion-item"
+                        key={index}
+                      >
+
+                        <div className="suggestion-number">
+                          {String(index + 1).padStart(2, "0")}
+                        </div>
+
+                        <p>
+                          {suggestion}
+                        </p>
+
+                      </div>
                     )
                   )}
 
-                </ol>
+                </div>
 
               </div>
             )}
 
-            {/* Raw response */}
+            {/* Full AI response */}
+            <div className="ai-details-card">
 
-            <details className="raw-response">
+              <div className="ai-details-content">
 
-              <summary>
-                View AI Response
-              </summary>
+                <div className="ai-details-icon">
+                  ✦
+                </div>
 
-              <pre>
-                {analysisResult}
-              </pre>
+                <div>
+                  <span className="section-label">
+                    AI ANALYSIS DETAILS
+                  </span>
 
-            </details>
+                  <h3>
+                    Explore the complete AI response
+                  </h3>
+
+                  <p>
+                    View the complete response generated
+                    by SkillMatch AI.
+                  </p>
+                </div>
+
+              </div>
+
+              <button
+                className="details-button"
+                onClick={() =>
+                  setShowFullResponse(!showFullResponse)
+                }
+              >
+                {showFullResponse
+                  ? "Hide Full Analysis"
+                  : "View Full Analysis"}
+
+                <span
+                  className={
+                    showFullResponse
+                      ? "arrow rotated"
+                      : "arrow"
+                  }
+                >
+                  ↓
+                </span>
+              </button>
+
+              {showFullResponse && (
+                <div className="full-response">
+
+                  <div className="response-label">
+                    AI GENERATED
+                  </div>
+
+                  <pre>
+                    {analysisResult}
+                  </pre>
+
+                </div>
+              )}
+
+            </div>
 
           </section>
         )}

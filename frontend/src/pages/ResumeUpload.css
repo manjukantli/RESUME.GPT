@@ -1,0 +1,468 @@
+.upload-page {
+  min-height: 100vh;
+  background: #f8f9fb;
+  color: #171717;
+}
+
+
+/* -------------------------
+   Navbar
+------------------------- */
+
+.upload-navbar {
+  height: 72px;
+  padding: 0 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e7e7e4;
+}
+
+
+.upload-logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  cursor: pointer;
+}
+
+
+.upload-logo span {
+  color: #5b4fe9;
+}
+
+
+.upload-back-button {
+  border: none;
+  background: transparent;
+
+  color: #555;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.upload-back-button:hover {
+  color: #171717;
+  transform: translateX(-2px);
+}
+
+
+/* -------------------------
+   Main
+------------------------- */
+
+.upload-main {
+  display: flex;
+  justify-content: center;
+
+  padding: 72px 24px 100px;
+}
+
+
+.upload-container {
+  width: 100%;
+  max-width: 760px;
+}
+
+
+/* -------------------------
+   Heading
+------------------------- */
+
+.upload-heading {
+  text-align: center;
+}
+
+
+.upload-step-label {
+  margin-bottom: 14px;
+
+  color: #5b4fe9;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+}
+
+
+.upload-heading h1 {
+  margin: 0;
+
+  font-size: 48px;
+  line-height: 1.1;
+
+  letter-spacing: -1.8px;
+  font-weight: 700;
+}
+
+
+.upload-heading p {
+  max-width: 580px;
+
+  margin: 20px auto 0;
+
+  color: #666;
+
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+
+/* -------------------------
+   Progress
+------------------------- */
+
+.upload-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 48px 0;
+}
+
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #999;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+.progress-step span {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #dcdcdc;
+  border-radius: 50%;
+
+  background: #fff;
+
+  font-size: 12px;
+}
+
+
+.progress-step.active {
+  color: #171717;
+}
+
+
+.progress-step.active span {
+  border-color: #5b4fe9;
+  background: #5b4fe9;
+
+  color: #fff;
+}
+
+
+.progress-line {
+  width: 90px;
+  height: 1px;
+
+  margin: 0 16px;
+
+  background: #dedede;
+}
+
+
+/* -------------------------
+   Upload Box
+------------------------- */
+
+.upload-box {
+  min-height: 330px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  background: #ffffff;
+
+  border: 1px dashed #cfcfca;
+  border-radius: 12px;
+
+  text-align: center;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.upload-box:hover {
+  border-color: #aaa;
+}
+
+
+.upload-box.dragging {
+  border-color: #5b4fe9;
+  background: #f7f5ff;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 12px 30px rgba(30, 25, 80, 0.06);
+}
+
+
+.upload-box.file-selected {
+  border-style: solid;
+  border-color: #d9d6ff;
+}
+
+
+/* -------------------------
+   Upload Icon
+------------------------- */
+
+.upload-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 22px;
+
+  border-radius: 10px;
+
+  background: #f0eeff;
+
+  color: #5b4fe9;
+
+  font-size: 28px;
+  font-weight: 400;
+}
+
+
+.upload-box h2 {
+  margin: 0;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  letter-spacing: -0.4px;
+}
+
+
+.upload-box p {
+  margin: 10px 0 22px;
+
+  color: #777;
+
+  font-size: 14px;
+}
+
+
+/* -------------------------
+   Browse Button
+------------------------- */
+
+.browse-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 20px;
+
+  border-radius: 7px;
+
+  background: #171717;
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.browse-button:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+
+.upload-box small {
+  margin-top: 14px;
+
+  color: #999;
+
+  font-size: 12px;
+}
+
+
+/* -------------------------
+   Selected File
+------------------------- */
+
+.file-icon {
+  width: 58px;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 20px;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+
+  background: #fafafa;
+
+  color: #5b4fe9;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+.change-file-button {
+  border: none;
+  background: transparent;
+
+  color: #5b4fe9;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+/* -------------------------
+   Footer / Continue
+------------------------- */
+
+.upload-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 24px;
+}
+
+
+.continue-button {
+  min-width: 140px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 13px 20px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #5b4fe9;
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.continue-button:hover:not(:disabled) {
+  background: #4c41d3;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 8px 20px rgba(91, 79, 233, 0.18);
+}
+
+
+.continue-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+
+.continue-button:disabled {
+  background: #d7d7d7;
+  color: #999;
+
+  cursor: not-allowed;
+}
+
+
+/* -------------------------
+   Responsive
+------------------------- */
+
+@media (max-width: 700px) {
+
+  .upload-navbar {
+    padding: 0 20px;
+  }
+
+  .upload-main {
+    padding: 50px 18px 70px;
+  }
+
+  .upload-heading h1 {
+    font-size: 36px;
+    letter-spacing: -1.2px;
+  }
+
+  .upload-heading p {
+    font-size: 15px;
+  }
+
+  .upload-progress {
+    margin: 36px 0;
+  }
+
+  .progress-line {
+    width: 45px;
+    margin: 0 10px;
+  }
+
+  .upload-box {
+    min-height: 300px;
+    padding: 25px;
+  }
+
+  .upload-footer {
+    justify-content: stretch;
+  }
+
+  .continue-button {
+    width: 100%;
+  }
+}

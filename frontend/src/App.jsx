@@ -1,70 +1,200 @@
-import { useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+} from "react-router-dom";
+
 import Register from "./Register";
 import Login from "./Login";
 import Dashboard from "./Dashboard";
 import AnalyzeResume from "./AnalyzeResume";
 
-function App() {
-  const [page, setPage] = useState(
-    localStorage.getItem("token") ? "dashboard" : "login"
+import ResumeUpload from "./pages/ResumeUpload";
+import Analysis from "./pages/Analysis";
+import AnalysisResult from "./pages/AnalysisResult";
+import NotFound from "./pages/NotFound";
+
+
+/* -------------------------
+   Login Page
+------------------------- */
+
+function LoginPage() {
+  const navigate = useNavigate();
+
+  return (
+    <Login
+      onLoginSuccess={() => {
+        navigate("/dashboard");
+      }}
+    />
   );
+}
 
-  const [analysisResult, setAnalysisResult] = useState("");
 
-  const handleLoginSuccess = () => {
-    setPage("dashboard");
-  };
+/* -------------------------
+   Register Page
+------------------------- */
+
+function RegisterPage() {
+  const navigate = useNavigate();
+
+  return (
+    <>
+      <Register />
+
+      <button onClick={() => navigate("/login")}>
+        Back to Login
+      </button>
+    </>
+  );
+}
+
+
+/* -------------------------
+   Protected Route
+------------------------- */
+
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
+
+/* -------------------------
+   Dashboard Page
+------------------------- */
+
+function DashboardPage() {
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    setAnalysisResult("");
-    setPage("login");
+    navigate("/login");
   };
 
   return (
-    <div>
-      {page === "login" && (
-        <Login onLoginSuccess={handleLoginSuccess} />
-      )}
+    <Dashboard
+      onLogout={handleLogout}
+      onAnalyze={() => navigate("/upload")}
+      analysisResult=""
+    />
+  );
+}
 
-      {page === "register" && (
-        <Register />
-      )}
 
-      {page === "dashboard" && (
-        <Dashboard
-          onLogout={handleLogout}
-          onAnalyze={() => setPage("analyze")}
-          analysisResult={analysisResult}
+/* -------------------------
+   App
+------------------------- */
+
+function App() {
+  return (
+    <BrowserRouter>
+
+      <Routes>
+
+        {/* Login */}
+        <Route
+          path="/login"
+          element={<LoginPage />}
         />
-      )}
 
-      {page === "analyze" && (
-        <AnalyzeResume
-          onAnalysisComplete={(result) => {
-            setAnalysisResult(result);
-          }}
+
+        {/* Register */}
+        <Route
+          path="/register"
+          element={<RegisterPage />}
         />
-      )}
 
-      {page === "login" && (
-        <button onClick={() => setPage("register")}>
-          Create Account
-        </button>
-      )}
 
-      {page === "register" && (
-        <button onClick={() => setPage("login")}>
-          Back to Login
-        </button>
-      )}
+        {/* Dashboard */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
 
-      {page === "analyze" && (
-        <button onClick={() => setPage("dashboard")}>
-          Back to Dashboard
-        </button>
-      )}
-    </div>
+
+        {/* Old Analyze Resume page
+            Keep temporarily until migration is complete */}
+        <Route
+          path="/old-analyze"
+          element={
+            <ProtectedRoute>
+              <AnalyzeResume />
+            </ProtectedRoute>
+          }
+        />
+
+
+        {/* Resume Upload */}
+        <Route
+          path="/upload"
+          element={
+            <ProtectedRoute>
+              <ResumeUpload />
+            </ProtectedRoute>
+          }
+        />
+
+
+        {/* Job Description / Analysis */}
+        <Route
+          path="/analysis"
+          element={
+            <ProtectedRoute>
+              <Analysis />
+            </ProtectedRoute>
+          }
+        />
+
+
+        {/* Analysis Result */}
+        <Route
+          path="/result"
+          element={
+            <ProtectedRoute>
+              <AnalysisResult />
+            </ProtectedRoute>
+          }
+        />
+
+
+        {/* Home */}
+        <Route
+          path="/"
+          element={
+            <Navigate
+              to={
+                localStorage.getItem("token")
+                  ? "/dashboard"
+                  : "/login"
+              }
+              replace
+            />
+          }
+        />
+
+
+        {/* Invalid URL */}
+        <Route
+          path="*"
+          element={<NotFound />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
   );
 }
 
